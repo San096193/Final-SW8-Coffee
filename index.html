@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee House - Premium Coffee & Tea</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts - Khmer Support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="bi bi-cup-hot-fill"></i> Coffee House
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home" data-translate="nav.home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about" data-translate="nav.about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#menu" data-translate="nav.menu">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery" data-translate="nav.gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact" data-translate="nav.contact">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-outline-light ms-2" onclick="toggleLanguage()" id="languageBtn">
+                            <i class="bi bi-translate"></i> <span data-translate="nav.language">ភាសាខ្មែរ</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-overlay">
+            <div class="container h-100">
+                <div class="row h-100 align-items-center">
+                    <div class="col-12 text-center text-white">
+                        <h1 class="display-2 fw-bold mb-4" data-translate="hero.title">Welcome to Coffee House</h1>
+                        <p class="lead mb-4" data-translate="hero.subtitle">Premium Coffee, Tea & Beverages</p>
+                        <a href="#menu" class="btn btn-primary btn-lg me-2" data-translate="hero.viewMenu">View Menu</a>
+                        <a href="#contact" class="btn btn-outline-light btn-lg" data-translate="hero.contactUs">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="Final Web/coffee_house.jpg" alt="Coffee Machine" class="img-fluid rounded shadow">
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="mb-4" data-translate="about.title">About Our Coffee House</h2>
+                    <p class="lead" data-translate="about.subtitle">We serve the finest coffee and tea beverages made with premium ingredients.</p>
+                    <p data-translate="about.description">At Coffee House, we believe in quality and authenticity. Our skilled baristas craft each drink with care, using only the best coffee beans, fresh milk, and premium ingredients. From classic espresso drinks to specialty teas and creative beverages, we have something for everyone.</p>
+                    <div class="row mt-4">
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex">
+                                <i class="bi bi-check-circle-fill text-primary me-2 fs-4"></i>
+                                <div>
+                                    <h5 data-translate="about.feature1.title">Premium Ingredients</h5>
+                                    <p class="mb-0" data-translate="about.feature1.desc">Only the finest quality products</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex">
+                                <i class="bi bi-check-circle-fill text-primary me-2 fs-4"></i>
+                                <div>
+                                    <h5 data-translate="about.feature2.title">Expert Baristas</h5>
+                                    <p class="mb-0" data-translate="about.feature2.desc">Skilled in the art of coffee</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-4 mb-3" data-translate="menu.title">Our Coffee Menu</h2>
+                <p class="lead" data-translate="menu.subtitle">Signature coffee drinks crafted with premium ingredients</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Latte -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm hover-card" onclick="showCoffeeDetail('latte')" style="cursor: pointer;">
+                        <img src="Final Web/gallery/latte.jpg" class="card-img-top" alt="Latte">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-cup-hot"></i> <span data-translate="coffee.latte.name">Latte</span></h5>
+                            <p class="card-text" data-translate="coffee.latte.description">Rich espresso with steamed milk and beautiful latte art. Smooth, creamy, and perfectly balanced.</p>
+                            <div class="text-center mt-3">
+                                <span class="h4 text-primary mb-2">$4.50</span>
+                                <button class="btn btn-primary btn-sm w-100" data-translate="coffee.viewDetails">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Espresso -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm hover-card" onclick="showCoffeeDetail('espresso')" style="cursor: pointer;">
+                        <img src="Final Web/gallery/espresso.jpg" class="card-img-top" alt="Espresso">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-cup-straw"></i> <span data-translate="coffee.espresso.name">Espresso</span></h5>
+                            <p class="card-text" data-translate="coffee.espresso.description">Pure, concentrated coffee shot with rich crema. For the true coffee connoisseur.</p>
+                            <div class="text-center mt-3">
+                                <span class="h4 text-primary mb-2">$3.50</span>
+                                <button class="btn btn-primary btn-sm w-100" data-translate="coffee.viewDetails">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Iced Coffee -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm hover-card" onclick="showCoffeeDetail('iced-coffee')" style="cursor: pointer;">
+                        <img src="Final Web/gallery/ice_coffee.jpg" class="card-img-top" alt="Iced Coffee">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-snow"></i> <span data-translate="coffee.iced.name">Iced Coffee</span></h5>
+                            <p class="card-text" data-translate="coffee.iced.description">Refreshing cold brew with milk and ice. Perfect for hot summer days.</p>
+                            <div class="text-center mt-3">
+                                <span class="h4 text-primary mb-2">$4.00</span>
+                                <button class="btn btn-primary btn-sm w-100" data-translate="coffee.viewDetails">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Americano -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm hover-card" onclick="showCoffeeDetail('americano')" style="cursor: pointer;">
+                        <img src="Final Web/gallery/americano.jpg" class="card-img-top" alt="Americano">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-cup"></i> <span data-translate="coffee.americano.name">Americano</span></h5>
+                            <p class="card-text" data-translate="coffee.americano.description">Espresso with hot water for a clean, bold flavor. Simple yet satisfying.</p>
+                            <div class="text-center mt-3">
+                                <span class="h4 text-primary mb-2">$3.50</span>
+                                <button class="btn btn-primary btn-sm w-100" data-translate="coffee.viewDetails">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Frappuccino -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm hover-card" onclick="showCoffeeDetail('frappuccino')" style="cursor: pointer;">
+                        <img src="Final Web/gallery/frappucino.jpg" class="card-img-top" alt="Frappuccino">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-star-fill"></i> <span data-translate="coffee.frappuccino.name">Frappuccino</span></h5>
+                            <p class="card-text" data-translate="coffee.frappuccino.description">Blended coffee drink with whipped cream and chocolate drizzle. A sweet treat!</p>
+                            <div class="text-center mt-3">
+                                <span class="h4 text-primary mb-2">$5.50</span>
+                                <button class="btn btn-primary btn-sm w-100" data-translate="coffee.viewDetails">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Affogato -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm hover-card" onclick="showCoffeeDetail('affogato')" style="cursor: pointer;">
+                        <img src="Final Web/gallery/affogato.jpg" class="card-img-top" alt="Affogato">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-heart-fill"></i> <span data-translate="coffee.affogato.name">Affogato</span></h5>
+                            <p class="card-text" data-translate="coffee.affogato.description">Espresso poured over vanilla ice cream. The perfect blend of hot and cold.</p>
+                            <div class="text-center mt-3">
+                                <span class="h4 text-primary mb-2">$5.00</span>
+                                <button class="btn btn-primary btn-sm w-100" data-translate="coffee.viewDetails">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coffee Detail Modal -->
+    <div class="modal fade" id="coffeeDetailModal" tabindex="-1" aria-labelledby="coffeeDetailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="coffeeDetailModalLabel" data-translate="modal.coffeeDetails">Coffee Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img id="detailImage" src="" class="img-fluid rounded" alt="Coffee">
+                        </div>
+                        <div class="col-md-6">
+                            <h4 id="detailTitle"></h4>
+                            <p id="detailDescription" class="text-muted"></p>
+                            <div class="mb-3">
+                                <h5 data-translate="modal.ingredients">Ingredients:</h5>
+                                <ul id="detailIngredients"></ul>
+                            </div>
+                            <div class="mb-3">
+                                <h5 data-translate="modal.nutrition">Nutritional Info:</h5>
+                                <p id="detailNutrition"></p>
+                            </div>
+                            <div class="mb-3">
+                                <h5 data-translate="modal.caffeine">Caffeine Content:</h5>
+                                <p id="detailCaffeine"></p>
+                            </div>
+                            <div class="text-center">
+                                <h3 class="text-primary" id="detailPrice"></h3>
+                                <button class="btn btn-primary btn-lg" onclick="openOrderModal()">
+                                    <i class="bi bi-cart-plus"></i> <span data-translate="modal.orderNow">Order Now</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Modal -->
+    <div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="orderModalLabel" data-translate="order.title">Place Your Order</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <img id="orderImage" src="" class="img-fluid rounded" alt="Coffee" style="max-height: 120px;">
+                        </div>
+                        <div class="col-md-8">
+                            <h5 id="orderTitle"></h5>
+                            <p class="text-muted" id="orderDescription"></p>
+                            <h4 class="text-primary" id="orderPrice"></h4>
+                        </div>
+                    </div>
+                    
+                    <form id="orderForm">
+                        <div class="mb-3">
+                            <label for="quantity" class="form-label" data-translate="order.quantity">Quantity</label>
+                            <select class="form-select" id="quantity" required>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="customerName" class="form-label" data-translate="order.name">Your Name</label>
+                            <input type="text" class="form-control" id="customerName" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="customerPhone" class="form-label" data-translate="order.phone">Phone Number</label>
+                            <input type="tel" class="form-control" id="customerPhone" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="orderNotes" class="form-label" data-translate="order.notes">Special Instructions (Optional)</label>
+                            <textarea class="form-control" id="orderNotes" rows="3" data-placeholder="order.notesPlaceholder" placeholder="e.g., Extra hot, No sugar, etc."></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label" data-translate="order.pickupTime">Pickup Time</label>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <select class="form-select" id="pickupDate" required>
+                                        <option value="today" data-translate="order.today">Today</option>
+                                        <option value="tomorrow" data-translate="order.tomorrow">Tomorrow</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <select class="form-select" id="pickupTime" required>
+                                        <option value="9:00">9:00 AM</option>
+                                        <option value="10:00">10:00 AM</option>
+                                        <option value="11:00">11:00 AM</option>
+                                        <option value="12:00">12:00 PM</option>
+                                        <option value="13:00">1:00 PM</option>
+                                        <option value="14:00">2:00 PM</option>
+                                        <option value="15:00">3:00 PM</option>
+                                        <option value="16:00">4:00 PM</option>
+                                        <option value="17:00">5:00 PM</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg" data-translate="order.placeOrder">
+                                <i class="bi bi-cart-plus"></i> Place Order
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div class="modal fade" id="orderSuccessModal" tabindex="-1" aria-labelledby="orderSuccessModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="orderSuccessModalLabel" data-translate="order.success">
+                        <i class="bi bi-check-circle"></i> Order Placed Successfully!
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="mb-4">
+                        <i class="bi bi-cup-hot text-success" style="font-size: 4rem;"></i>
+                    </div>
+                    <h4 data-translate="order.thankYou">Thank you for your order!</h4>
+                    <p class="text-muted"><span data-translate="order.orderNumber">Your order #</span><span id="orderNumber"></span> <span data-translate="order.hasBeenPlaced">has been placed successfully.</span></p>
+                    <div class="alert alert-info">
+                        <strong data-translate="order.orderSummary">Order Summary:</strong><br>
+                        <span id="successOrderDetails"></span><br>
+                        <strong><span data-translate="order.total">Total:</span> <span id="successOrderTotal"></span></strong>
+                    </div>
+                    <p class="small text-muted" data-translate="order.seeYouSoon">We'll have your coffee ready for pickup at the scheduled time. See you soon!</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal" data-translate="order.great">Great!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ingredients Section -->
+    <section id="ingredients" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 mb-3" data-translate="ingredients.title">Premium Ingredients</h2>
+                <p class="lead" data-translate="ingredients.subtitle">Fresh ingredients used in our signature drinks</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="ingredient-card text-center">
+                        <img src="Final Web/Coffee been/IMG_2207.JPG" class="img-fluid rounded-circle mb-2" alt="Coffee Beans">
+                        <h6 data-translate="ingredients.coffeeBeans">Coffee Beans</h6>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="ingredient-card text-center">
+                        <img src="Final Web/Fresh Milk/IMG_1655.JPG" class="img-fluid rounded-circle mb-2" alt="Fresh Milk">
+                        <h6 data-translate="ingredients.freshMilk">Fresh Milk</h6>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="ingredient-card text-center">
+                        <img src="Final Web/whipped cream/IMG_2335.JPG" class="img-fluid rounded-circle mb-2" alt="Whipped Cream">
+                        <h6 data-translate="ingredients.whippedCream">Whipped Cream</h6>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="ingredient-card text-center">
+                        <img src="Final Web/Syrups/IMG_2170.JPG" class="img-fluid rounded-circle mb-2" alt="Syrups">
+                        <h6 data-translate="ingredients.syrups">Syrups</h6>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="ingredient-card text-center">
+                        <img src="Final Web/Chocolate Powder/IMG_2117.JPG" class="img-fluid rounded-circle mb-2" alt="Chocolate">
+                        <h6 data-translate="ingredients.chocolate">Chocolate</h6>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="ingredient-card text-center">
+                        <img src="Final Web/almond milk/IMG_1570.PNG" class="img-fluid rounded-circle mb-2" alt="Vanilla">
+                        <h6 data-translate="ingredients.vanilla">Vanilla</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 mb-3" data-translate="gallery.title">Gallery</h2>
+                <p class="lead" data-translate="gallery.subtitle">Experience the beauty of our coffee creations</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item text-center">
+                        <img src="Final Web/gallery/latte.jpg" class="img-fluid rounded gallery-img" alt="Latte">
+                        <h5 class="mt-3 mb-1" data-translate="gallery.latte.title">Latte</h5>
+                        <p class="text-muted small" data-translate="gallery.latte.desc">Espresso with steamed milk and foam</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item text-center">
+                        <img src="Final Web/gallery/ice_coffee.jpg" class="img-fluid rounded gallery-img" alt="Iced Coffee">
+                        <h5 class="mt-3 mb-1" data-translate="gallery.iced.title">Iced Coffee</h5>
+                        <p class="text-muted small" data-translate="gallery.iced.desc">Chilled coffee with milk and ice</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item text-center">
+                        <img src="Final Web/gallery/frappucino.jpg" class="img-fluid rounded gallery-img" alt="Frappuccino">
+                        <h5 class="mt-3 mb-1" data-translate="gallery.frappuccino.title">Frappuccino</h5>
+                        <p class="text-muted small" data-translate="gallery.frappuccino.desc">Blended coffee with whipped cream</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item text-center">
+                        <img src="Final Web/gallery/espresso.jpg" class="img-fluid rounded gallery-img" alt="Espresso">
+                        <h5 class="mt-3 mb-1" data-translate="gallery.espresso.title">Espresso</h5>
+                        <p class="text-muted small" data-translate="gallery.espresso.desc">Concentrated coffee shot</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item text-center">
+                        <img src="Final Web/gallery/americano.jpg" class="img-fluid rounded gallery-img" alt="Americano">
+                        <h5 class="mt-3 mb-1" data-translate="gallery.americano.title">Americano</h5>
+                        <p class="text-muted small" data-translate="gallery.americano.desc">Espresso with hot water</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item text-center">
+                        <img src="Final Web/gallery/affogato.jpg" class="img-fluid rounded gallery-img" alt="Affogato">
+                        <h5 class="mt-3 mb-1" data-translate="gallery.affogato.title">Affogato</h5>
+                        <p class="text-muted small" data-translate="gallery.affogato.desc">Espresso over vanilla ice cream</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 mb-3" data-translate="contact.title">Contact Us</h2>
+                <p class="lead" data-translate="contact.subtitle">Get in touch with us for any inquiries</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h4 class="card-title mb-4" data-translate="contact.sendMessage">Send Us a Message</h4>
+                            <form>
+                                <div class="mb-3">
+                                    <label for="name" class="form-label" data-translate="contact.name">Name</label>
+                                    <input type="text" class="form-control" id="name" data-placeholder="contact.namePlaceholder" placeholder="Your name">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label" data-translate="contact.email">Email</label>
+                                    <input type="email" class="form-control" id="email" data-placeholder="contact.emailPlaceholder" placeholder="Your email">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label" data-translate="contact.message">Message</label>
+                                    <textarea class="form-control" id="message" rows="4" data-placeholder="contact.messagePlaceholder" placeholder="Your message"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100" data-translate="contact.sendMessageBtn">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h4 class="card-title mb-4" data-translate="contact.visitUs">Visit Us</h4>
+                            <div class="mb-4">
+                                <div class="d-flex mb-3">
+                                    <i class="bi bi-geo-alt-fill fs-4 me-3"></i>
+                                    <div>
+                                        <h6 data-translate="contact.address">Address</h6>
+                                        <p class="mb-0">123 Coffee Street, Brew City, BC 12345</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex mb-3">
+                                    <i class="bi bi-telephone-fill fs-4 me-3"></i>
+                                    <div>
+                                        <h6 data-translate="contact.phone">Phone</h6>
+                                        <p class="mb-0">(123) 456-7890</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex mb-3">
+                                    <i class="bi bi-envelope-fill fs-4 me-3"></i>
+                                    <div>
+                                        <h6 data-translate="contact.emailLabel">Email</h6>
+                                        <p class="mb-0">info@coffeehouse.com</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex">
+                                    <i class="bi bi-clock-fill fs-4 me-3"></i>
+                                    <div>
+                                        <h6 data-translate="contact.hours">Hours</h6>
+                                        <p class="mb-0">Mon - Fri: 7:00 AM - 8:00 PM<br>
+                                        Sat - Sun: 8:00 AM - 9:00 PM</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <h5><i class="bi bi-cup-hot-fill"></i> Coffee House</h5>
+                    <p class="mb-0" data-translate="footer.tagline">Premium Coffee & Tea </p>
+                </div>
+                  <div class="col-md-6 text-center text-md-end">
+                      <div class="mb-2">
+                          <img src="Final Web/SETEC_LOGO_PNG.png" alt="Logo Sala" style="height: 40px;" class="me-3">
+                      </div>
+                      <div class="d-flex flex-column flex-md-row align-items-center align-items-md-start justify-content-center justify-content-md-end gap-3 gap-md-4">
+                          <img src="Final Web/profile.jpg" alt="Profile" class="profile-img img-fluid" style="height: 160px; width: 120px; object-fit: cover; border-radius: 8px;">
+                          <div class="text-center text-md-end">
+                              <p class="mb-1" data-translate="footer.lectureBy">Lecture by: Rivisan</p>
+                              <p class="mb-1" data-translate="footer.studentName">Student: Khim Angelika</p>
+                              <p class="mb-1" data-translate="footer.class">Class: SW8</p>
+                              <p class="mb-1" data-translate="footer.yearSemester">Year 1 semester 2</p>
+                              <p class="mb-1" data-translate="footer.subject">Subject ( Web development I )</p>
+                              <p class="mb-0" data-translate="footer.finalExam">Final Exam 13. October. 2025</p>
+                          </div>
+                      </div>
+                  </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Translation Data -->
+    <script src="translations.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
+
